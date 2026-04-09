@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Interativo • Inovação e Ecossistema Drex</title>
+  <style>
+    :root {
+      --bg: #070b14; --bg-soft: #0f1628; --text: #e8f0ff; --muted: #9db0d6;
+      --line-1: #00f5ff; --line-2: #9d4dff; --line-3: #00ff9d; --line-4: #ff6bff;
+      --node: #13203b; --glow: 0 0 18px rgba(0, 245, 255, 0.35); --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Inter, sans-serif; color: var(--text);
+      background: radial-gradient(circle at 20% 10%, #14213f 0%, transparent 35%), var(--bg);
+      min-height: 100vh;
+    }
+    .container { width: min(1200px, 92vw); margin: 24px auto 48px; }
+    h1 { text-align: center; font-size: clamp(1.4rem, 2.8vw, 2.3rem); margin-bottom: 8px; }
+    .subtitle { text-align: center; color: var(--muted); margin-bottom: 24px; }
+    .mindmap {
+      position: relative; min-height: 680px; border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px; background: rgba(255, 255, 255, 0.02); overflow: hidden;
+    }
+    .center-node {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 180px; height: 180px; border-radius: 50%; display: grid; place-items: center;
+      text-align: center; font-weight: 700; background: #122445;
+      border: 2px solid var(--line-1); box-shadow: var(--glow); z-index: 3;
+    }
+    .branch {
+      position: absolute; width: min(340px, 85vw); background: var(--bg-soft);
+      border-radius: var(--radius); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35); z-index: 2;
+    }
+    .branch-header {
+      width: 100%; border: 0; background: transparent; color: var(--text);
+      padding: 14px 16px; cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .tag { font-size: 0.7rem; font-weight: 700; border-radius: 999px; padding: 2px 8px; }
+    .branch-content { max-height: 0; overflow: hidden; transition: 0.4s; padding: 0 16px; }
+    .branch.active .branch-content { padding-bottom: 14px; }
+    
+    /* Posições das Ramificações */
+    .b1 { left: 40px; top: 80px; border-top: 3px solid var(--line-1); }
+    .b2 { right: 40px; top: 80px; border-top: 3px solid var(--line-2); }
+    .b3 { left: 60px; bottom: 60px; border-top: 3px solid var(--line-3); }
+    .b4 { right: 60px; bottom: 60px; border-top: 3px solid var(--line-4); }
+
+    .b1 .tag { background: var(--line-1); color: #000; }
+    .b2 .tag { background: var(--line-2); color: #fff; }
+    .b3 .tag { background: var(--line-3); color: #000; }
+    .b4 .tag { background: var(--line-4); color: #fff; }
+
+    @media (max-width: 980px) {
+      .mindmap { min-height: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px; }
+      .center-node, .branch { position: static; transform: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Guia Interativo • Ecossistema OluStack & Drex</h1>
+    <p class="subtitle">Como a tecnologia de ponta (Drex) potencializa o microempreendedorismo local (ODS 8).</p>
+
+    <section class="mindmap">
+      <div class="center-node">Inovação<br>OluStack</div>
+
+      <article class="branch b1">
+        <button class="branch-header"><span>1) Gestão Inteligente</span><span class="tag">BACKEND</span></button>
+        <div class="branch-content">
+          <ul>
+            <li><strong>SaaS Dedicado:</strong> Plataformas como BarberBoss automatizam o fluxo operacional de ponta a ponta.</li>
+            <li><strong>Cloud & Serverless:</strong> Escalabilidade para atender desde o MEI até redes locais em João Pessoa.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="branch b2">
+        <button class="branch-header"><span>2) Presença & UX</span><span class="tag">FRONTEND</span></button>
+        <div class="branch-content">
+          <ul>
+            <li><strong>Apps PWA:</strong> Interface rápida e intuitiva para clientes finais, reduzindo a barreira de agendamento.</li>
+            <li><strong>SEO Local:</strong> Estratégias para destacar o pequeno negócio no Google Maps João Pessoa.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="branch b3">
+        <button class="branch-header"><span>3) Ecossistema Drex (Real Digital)</span><span class="tag">FINTECH</span></button>
+        <div class="branch-content">
+          <ul>
+            <li><strong>Pagamento Programável:</strong> O sistema libera o valor ao profissional via Smart Contract após o "check-in" do cliente.</li>
+            <li><strong>Tokenização de Crédito:</strong> Antecipação de recebíveis para microempreendedores com as menores taxas do mercado via protocolo BC.</li>
+            <li><strong>Segurança Blockchain:</strong> Transações imutáveis que protegem o caixa do negócio contra fraudes de estorno.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="branch b4">
+        <button class="branch-header"><span>4) Impacto Local (ODS 8)</span><span class="tag">EXTENSÃO</span></button>
+        <div class="branch-content">
+          <ul>
+            <li><strong>Inclusão Financeira:</strong> Pequenos negócios acessando ferramentas bancárias complexas de forma simplificada.</li>
+            <li><strong>Capacitação:</strong> Parcerias com Sebrae-PB e Farol Digital para ensinar o MEI a operar na nova economia digital.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const branches = document.querySelectorAll('.branch');
+    branches.forEach(branch => {
+      branch.querySelector('.branch-header').addEventListener('click', () => {
+        const isActive = branch.classList.contains('active');
+        branches.forEach(b => { 
+            b.classList.remove('active'); 
+            b.querySelector('.branch-content').style.maxHeight = '0';
+        });
+        if (!isActive) {
+          branch.classList.add('active');
+          const content = branch.querySelector('.branch-content');
+          content.style.maxHeight = content.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
