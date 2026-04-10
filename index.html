@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecossistema Drex & Sociedade</title>
+  <style>
+    :root {
+      --bg: #050814;
+      --panel: rgba(12, 19, 35, 0.86);
+      --text: #eaf1ff;
+      --muted: #9fb1d8;
+      --line-tech: #00e8ff;
+      --line-inst: #a86bff;
+      --line-social: #00ff9d;
+      --line-econ: #ff6bf5;
+      --ring: rgba(255, 255, 255, 0.09);
+      --shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(0, 232, 255, 0.12), transparent 28%),
+        radial-gradient(circle at 84% 18%, rgba(168, 107, 255, 0.15), transparent 24%),
+        radial-gradient(circle at 50% 108%, rgba(0, 255, 157, 0.08), transparent 30%),
+        linear-gradient(180deg, #050814 0%, #070d18 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1240px, 92vw);
+      margin: 24px auto 48px;
+    }
+
+    .eyebrow {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--line-tech);
+      font-size: 0.76rem;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.8rem);
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      max-width: 980px;
+      margin: 0 auto 22px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .mindmap {
+      position: relative;
+      min-height: 700px;
+      border-radius: 26px;
+      padding: 18px;
+      border: 1px solid var(--ring);
+      background:
+        linear-gradient(160deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+        rgba(8, 13, 24, 0.8);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .center-node {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 206px;
+      height: 206px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.15;
+      background:
+        radial-gradient(circle at 35% 28%, rgba(0, 232, 255, 0.25), transparent 40%),
+        radial-gradient(circle at 68% 74%, rgba(168, 107, 255, 0.26), transparent 42%),
+        #101b34;
+      border: 2px solid rgba(0, 232, 255, 0.55);
+      box-shadow: 0 0 26px rgba(0, 232, 255, 0.28), inset 0 0 34px rgba(168, 107, 255, 0.14);
+      z-index: 3;
+    }
+
+    .branch {
+      position: absolute;
+      width: min(350px, 86vw);
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.1);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+      z-index: 2;
+    }
+
+    .branch::before {
+      content: "";
+      position: absolute;
+      height: 2px;
+      opacity: 0.9;
+      transform-origin: left center;
+      z-index: 0;
+    }
+
+    .branch.active { z-index: 5; }
+
+    .branch-header {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .branch-header:hover { background: rgba(255,255,255,0.04); }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      color: #05101c;
+    }
+
+    .branch-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.42s ease, padding 0.32s ease;
+      padding: 0 16px;
+    }
+
+    .branch.active .branch-content {
+      padding: 2px 16px 16px;
+      overflow-y: auto;
+    }
+
+    .branch-content p,
+    .branch-content li {
+      color: #d9e6ff;
+      line-height: 1.52;
+      margin: 0;
+    }
+
+    .branch-content ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .branch-content li + li { margin-top: 10px; }
+
+    .b1 {
+      left: 40px;
+      top: 56px;
+      border-top: 3px solid var(--line-tech);
+    }
+
+    .b1 .tag { background: var(--line-tech); }
+
+    .b1::before {
+      left: 100%;
+      top: 56%;
+      width: 270px;
+      background: linear-gradient(90deg, var(--line-tech), transparent);
+      transform: rotate(16deg);
+      box-shadow: 0 0 18px rgba(0, 232, 255, 0.28);
+    }
+
+    .b2 {
+      right: 40px;
+      top: 56px;
+      border-top: 3px solid var(--line-inst);
+    }
+
+    .b2 .tag { background: var(--line-inst); color: #fff; }
+
+    .b2::before {
+      right: 100%;
+      top: 56%;
+      width: 270px;
+      background: linear-gradient(90deg, transparent, var(--line-inst));
+      transform: rotate(-16deg);
+      box-shadow: 0 0 18px rgba(168, 107, 255, 0.28);
+    }
+
+    .b3 {
+      left: 54px;
+      bottom: 54px;
+      border-top: 3px solid var(--line-social);
+    }
+
+    .b3 .tag { background: var(--line-social); }
+
+    .b3::before {
+      left: 100%;
+      top: 34%;
+      width: 260px;
+      background: linear-gradient(90deg, var(--line-social), transparent);
+      transform: rotate(-13deg);
+      box-shadow: 0 0 18px rgba(0, 255, 157, 0.26);
+    }
+
+    .b4 {
+      right: 54px;
+      bottom: 54px;
+      border-top: 3px solid var(--line-econ);
+    }
+
+    .b4 .tag { background: var(--line-econ); color: #fff; }
+
+    .b4::before {
+      right: 100%;
+      top: 34%;
+      width: 260px;
+      background: linear-gradient(90deg, transparent, var(--line-econ));
+      transform: rotate(13deg);
+      box-shadow: 0 0 18px rgba(255, 107, 245, 0.26);
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .hint {
+      margin: 14px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .sources {
+      margin-top: 22px;
+      border-radius: var(--radius);
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 16px;
+    }
+
+    .sources h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .sources ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #cdd9f5;
+      line-height: 1.55;
+    }
+
+    .sources a { color: #8ef2ff; }
+
+    @media (max-width: 980px) {
+      .mindmap {
+        min-height: auto;
+        padding: 14px;
+      }
+
+      .center-node {
+        position: static;
+        transform: none;
+        margin: 6px auto 14px;
+        width: 164px;
+        height: 164px;
+      }
+
+      .branch {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        width: 100%;
+        margin-bottom: 12px;
+      }
+
+      .branch::before { display: none; }
+
+      .branch.active .branch-content {
+        max-height: 430px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="eyebrow">Web3 • Infraestrutura • Inclusão Financeira</div>
+    <h1>Ecossistema Drex & Sociedade</h1>
+    <p class="subtitle">
+      Mapa mental interativo para explicar, em linguagem acessível, como o Drex funciona por dentro,
+      o que muda na vida civil e por que ele pode ampliar inclusão financeira, segurança jurídica e novos modelos de negócio.
+    </p>
+
+    <section class="mindmap" aria-label="Mapa mental interativo sobre o ecossistema Drex">
+      <div class="center-node">Ecossistema<br />Drex & Sociedade</div>
+
+      <article class="branch b1">
+        <button class="branch-header" aria-expanded="false">
+          <span>1) A Tecnologia</span>
+          <span class="tag">DLT</span>
+        </button>
+        <div class="branch-content">
+          <p class="section-title">Blockchain permissionada, nós validadores e privacidade</p>
+          <ul>
+            <li><strong>Base técnica:</strong> o piloto do Drex usa Hyperledger Besu em rede privada, com consenso QBFT e permissionamento on-chain para controlar quem entra na infraestrutura.</li>
+            <li><strong>Nós validadores:</strong> são participantes autorizados a validar blocos e manter o livro-razão sincronizado; no piloto, o Banco Central opera validadores próprios e os demais participantes usam um único nó por instituição.</li>
+            <li><strong>Privacidade:</strong> a rede busca conciliar auditabilidade com sigilo; as diretrizes do BC exigem observância à privacidade, ao sigilo bancário e à LGPD, além de mecanismos técnicos para limitar o que cada parte consegue ver.</li>
+            <li><strong>Segurança criptográfica:</strong> a lógica de blockchain encadeia blocos criptografados e validados em múltiplos nós, elevando rastreabilidade, integridade e resiliência operacional.</li>
+            <li><strong>Por que isso importa:</strong> uma infraestrutura DLT regulada reduz dependência de arranjos privados não coordenados e cria base auditável para ativos digitais regulados.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="branch b2">
+        <button class="branch-header" aria-expanded="false">
+          <span>2) O que é o Drex</span>
+          <span class="tag">CBDC</span>
+        </button>
+        <div class="branch-content">
+          <p class="section-title">Moeda digital de banco central, ativos tokenizados e carteiras digitais</p>
+          <ul>
+            <li><strong>Drex é o Real em formato digital:</strong> o Banco Central define o Drex como a moeda brasileira em versão digital, com lançamento ainda sem data definitiva e em fase de testes.</li>
+            <li><strong>Real Digital de atacado:</strong> é a camada institucional usada por participantes autorizados para liquidar operações entre instituições, como reservas bancárias, contas de liquidação e ativos do sistema financeiro.</li>
+            <li><strong>Real Tokenizado / varejo:</strong> representa o lado voltado ao cliente final, em que depósitos, títulos e outros ativos podem ser tokenizados para circular em aplicações digitais com liquidação condicionada.</li>
+            <li><strong>Carteiras digitais:</strong> o acesso do usuário ocorre por meio de intermediário financeiro autorizado, que movimenta recursos entre conta e carteira do Drex.</li>
+            <li><strong>Smart contracts:</strong> contratos inteligentes executam regras automaticamente quando as condições são atendidas, permitindo liquidação atômica, DvP, PvP e automação de serviços financeiros.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="branch b3">
+        <button class="branch-header" aria-expanded="false">
+          <span>3) Impacto na Vida Civil</span>
+          <span class="tag">Social</span>
+        </button>
+        <div class="branch-content">
+          <p class="section-title">Desburocratização, menos intermediários e contratos mais seguros</p>
+          <ul>
+            <li><strong>Custo de observância menor:</strong> o Drex pode reduzir o esforço gasto com conferência, reconciliação, intermediários e etapas manuais, porque integra registro, validação e liquidação em uma infraestrutura única.</li>
+            <li><strong>Compra e venda de veículos e imóveis:</strong> o ecossistema do LIFT Challenge testou casos como tokenização de veículos e imóveis com DvP, em que pagamento e transferência de propriedade acontecem de forma simultânea.</li>
+            <li><strong>Menos risco operacional:</strong> contratos inteligentes evitam etapas duplicadas e ajudam a reduzir fraudes, atrasos e inconsistências documentais em transações do dia a dia.</li>
+            <li><strong>Segurança jurídica:</strong> diretrizes do BC enfatizam que a plataforma deve operar sob o arcabouço regulatório vigente, com observância ao sigilo bancário, LGPD e prevenção à lavagem de dinheiro.</li>
+            <li><strong>Vida real:</strong> o cidadão pode ter processos mais rápidos, menos papelada e mais transparência em operações como garantia, pagamento condicionado e transferência de direitos.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="branch b4">
+        <button class="branch-header" aria-expanded="false">
+          <span>4) Impacto na Economia</span>
+          <span class="tag">Economia</span>
+        </button>
+        <div class="branch-content">
+          <p class="section-title">Inclusão financeira, crédito colateralizado e novos modelos de negócio</p>
+          <ul>
+            <li><strong>Inclusão financeira:</strong> o BC afirma que o Real Digital busca democratizar o acesso a ferramentas de investimento, crédito e seguros, ampliando o alcance do sistema financeiro.</li>
+            <li><strong>Crédito colateralizado:</strong> a tokenização de ativos e o uso de contratos inteligentes tornam mais viável usar garantias digitais e modelos de financiamento com menor atrito operacional.</li>
+            <li><strong>Novos modelos de negócio:</strong> o Drex abre espaço para SaaS + fintech, DvP, PvP, logística digital, tokenização de recebíveis e produtos programáveis ligados ao fluxo financeiro.</li>
+            <li><strong>Mercado de pequenas empresas:</strong> a infraestrutura pode dar suporte a soluções para PMEs, com produtos mais acessíveis e integração entre bancos, fintechs e plataformas de software.</li>
+            <li><strong>Democratização do acesso:</strong> em vez de excluir o pequeno empreendedor, a tecnologia pode reduzir barreiras de entrada e tornar serviços sofisticados utilizáveis em escala local.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <p class="hint">Clique em cada ramificação para expandir ou recolher. No desktop, apenas uma fica aberta por vez.</p>
+
+    <section class="sources" aria-label="Fontes da pesquisa">
+      <h2>Fontes oficiais usadas na síntese</h2>
+      <ul>
+        <li><a href="https://www.bcb.gov.br/estabilidadefinanceira/drex" target="_blank" rel="noopener">Banco Central do Brasil • Drex</a></li>
+        <li><a href="https://www.bcb.gov.br/estabilidadefinanceira/real_digital" target="_blank" rel="noopener">Banco Central do Brasil • Real Digital</a></li>
+        <li><a href="https://www.bcb.gov.br/estabilidadefinanceira/real-digital-piloto" target="_blank" rel="noopener">Banco Central do Brasil • Piloto Drex</a></li>
+        <li><a href="https://www.bcb.gov.br/estabilidadefinanceira/forum-real-digital" target="_blank" rel="noopener">Banco Central do Brasil • Fórum Drex</a></li>
+        <li><a href="https://www.bcb.gov.br/meubc/faqs/p/drex-e-a-economia-digital" target="_blank" rel="noopener">BCB • Drex e a economia digital</a></li>
+        <li><a href="https://www.bcb.gov.br/meubc/faqs/p/desenvolvimento-do-drex" target="_blank" rel="noopener">BCB • Desenvolvimento do Drex</a></li>
+        <li><a href="https://www.bcb.gov.br/meubc/faqs/p/lancamento-do-drex" target="_blank" rel="noopener">BCB • Lançamento do Drex</a></li>
+        <li><a href="https://github.com/bacen/pilotord-kit-onboarding" target="_blank" rel="noopener">bacen/pilotord-kit-onboarding</a></li>
+        <li><a href="https://liftchallenge.bcb.gov.br/site/liftchallenge" target="_blank" rel="noopener">LIFT Challenge • Real Digital</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const branches = document.querySelectorAll('.branch');
+    const isDesktop = () => window.matchMedia('(min-width: 981px)').matches;
+
+    function closeBranch(branch) {
+      branch.classList.remove('active');
+      const button = branch.querySelector('.branch-header');
+      const content = branch.querySelector('.branch-content');
+      button.setAttribute('aria-expanded', 'false');
+      content.style.maxHeight = '0px';
+    }
+
+    function openBranch(branch) {
+      branch.classList.add('active');
+      const content = branch.querySelector('.branch-content');
+      const targetHeight = isDesktop() ? Math.min(content.scrollHeight, 280) : Math.min(content.scrollHeight, 430);
+      content.style.maxHeight = targetHeight + 'px';
+      branch.querySelector('.branch-header').setAttribute('aria-expanded', 'true');
+    }
+
+    branches.forEach((branch) => {
+      branch.querySelector('.branch-header').addEventListener('click', () => {
+        const open = branch.classList.contains('active');
+
+        if (isDesktop()) {
+          branches.forEach((other) => {
+            if (other !== branch) closeBranch(other);
+          });
+        }
+
+        if (open) {
+          closeBranch(branch);
+        } else {
+          openBranch(branch);
+        }
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.branch.active').forEach((branch) => openBranch(branch));
+    });
+  </script>
+</body>
+</html>
